@@ -374,6 +374,11 @@
   // CRM saber quem recomendou — nunca é mostrado nem pedido a quem preenche.
   const referredByRaw = params.get("r") || "";
   const referredByLeadId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(referredByRaw) ? referredByRaw : null;
+  // "v" (opcional, escondido no link do stand): id do vendedor do stand. Só serve para o
+  // CRM saber qual vendedor trouxe o cliente.
+  const sellerRaw = params.get("v") || "";
+  const sellerIdFromLink = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(sellerRaw) ? sellerRaw : null;
+  let currentSeller = null;
 
   const loadingState = document.getElementById("loadingState");
   const invalidState = document.getElementById("invalidState");
@@ -523,6 +528,20 @@
     // Parceiro STAND: formulário curto, pensado para o vendedor.
     if (data.is_stand) {
       isStandMode = true;
+
+      if (sellerIdFromLink) {
+        try {
+          const { data: sellerRows } = await supabaseClient.rpc("get_public_seller", {
+            p_id: sellerIdFromLink,
+            p_partner: data.id,
+          });
+          const sellerRow = Array.isArray(sellerRows) ? sellerRows[0] : sellerRows;
+          if (sellerRow && sellerRow.id) currentSeller = sellerRow;
+        } catch (e) {
+          currentSeller = null;
+        }
+      }
+
       document.getElementById("standTag").textContent = "🏪 Stand: " + (data.name || "");
       showState(standState);
       return;
@@ -718,6 +737,9 @@
       `Entrega prevista: ${fields.deliveryDisplay || "-"}`,
       `Observações do stand: ${fields.notes || "-"}`,
     ];
+    if (currentSeller && currentSeller.name) {
+      notesLines.unshift(`Vendedor: ${currentSeller.name}`);
+    }
 
     const { error } = await supabaseClient.from("dashboard_alerts").insert({
       title: `🏪 STAND (prioridade) · Novo lead automóvel de parceiro: ${fields.name || "Cliente"}`,
@@ -796,6 +818,7 @@
     const { error } = await supabaseClient.from("auto_partner_leads").insert({
       id: newLeadId,
       partner_id: currentPartner.id,
+      seller_id: currentSeller ? currentSeller.id : null,
       client_name: name,
       client_phone: phone,
       client_email: email || "",
@@ -825,7 +848,7 @@
       `/parceiros-automovel?lead=${newLeadId}`
     );
 
-    await sendNtfyAlert("Nova lead - STAND", `${name} - via ${currentPartner.name}`);
+    await sendNtfyAlert("Nova lead - STAND", `${name} - via ${currentPartner.name}${currentSeller && currentSeller.name ? " (" + currentSeller.name + ")" : ""}`);
 
     document.querySelector("#successState h1").textContent = "✅ Cliente enviado!";
     document.querySelector("#successState p.desc").textContent =
