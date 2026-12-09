@@ -174,6 +174,123 @@
     gap: 14px;
     margin-top: 14px;
   }
+
+  /* ===== Novo aspeto do formulário de particulares (não afeta o stand) ===== */
+  body.new-look { background: #f4f1ec url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22260%22%20viewBox%3D%220%200%20260%20260%22%20fill%3D%22%2312356b%22%20opacity%3D%220.07%22%3E%3Cg%20transform%3D%22translate%2818%2028%29%20rotate%28-8%29%20scale%280.55%29%22%3E%3Cpath%20d%3D%22M6%2038c0-5%203-8%208-9l14-3%2014-14c2-2%204-3%207-3h28c4%200%207%201%209%204l11%2013%209%203c4%201%206%204%206%208v6c0%202-1%203-3%203h-6a13%2013%200%200%200-26%200H46a13%2013%200%200%200-26%200H9c-2%200-3-1-3-3z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28150%20120%29%20rotate%287%29%20scale%280.7%29%22%3E%3Cpath%20d%3D%22M6%2038c0-5%203-8%208-9l14-3%2014-14c2-2%204-3%207-3h28c4%200%207%201%209%204l11%2013%209%203c4%201%206%204%206%208v6c0%202-1%203-3%203h-6a13%2013%200%200%200-26%200H46a13%2013%200%200%200-26%200H9c-2%200-3-1-3-3z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2830%20190%29%20rotate%284%29%20scale%280.45%29%22%3E%3Cpath%20d%3D%22M6%2038c0-5%203-8%208-9l14-3%2014-14c2-2%204-3%207-3h28c4%200%207%201%209%204l11%2013%209%203c4%201%206%204%206%208v6c0%202-1%203-3%203h-6a13%2013%200%200%200-26%200H46a13%2013%200%200%200-26%200H9c-2%200-3-1-3-3z%22/%3E%3C/g%3E%3C/svg%3E") repeat; align-items: flex-start; }
+  #app.new-look {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    max-width: 480px;
+  }
+  .nl-hero {
+    background: #12356b;
+    color: #fff;
+    border-radius: 18px;
+    padding: 20px 18px 18px;
+  }
+  .nl-hero { position: relative; overflow: hidden; }
+  .nl-hero > * { position: relative; z-index: 1; }
+  .nl-car { position: absolute !important; z-index: 0 !important; color: #fff; pointer-events: none; }
+  .nl-car svg { width: 100%; height: auto; display: block; }
+  .nl-car-1 { width: 120px; right: -18px; bottom: 6px; opacity: 0.13; transform: rotate(-4deg); }
+  .nl-car-2 { width: 64px; right: 70px; top: 10px; opacity: 0.10; transform: rotate(6deg); }
+  .nl-car-3 { width: 52px; left: 150px; bottom: 54px; opacity: 0.08; transform: rotate(-8deg); }
+  .nl-hero h1 {
+    color: #fff;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .nl-hero h1 .branch-word { color: #fbbf24; }
+  .nl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .nl-chips span {
+    background: rgba(255,255,255,0.14);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .nl-progress { display: flex; gap: 6px; margin-top: 16px; }
+  .nl-progress i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.28); }
+  .nl-progress i.on { background: #f59e0b; }
+  .nl-stepname { margin-top: 8px; font-size: 12px; opacity: 0.85; }
+  #formState form {
+    background: #fff;
+    border: 1px solid #e6e0d3;
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-top: 12px;
+    box-shadow: 0 1px 3px rgba(20,30,50,0.06);
+  }
+  .nl-step { display: none; gap: 14px; }
+  .nl-step.active { display: grid; }
+  .nl-title { margin: 0; font-size: 18px; color: #12356b; }
+  .nl-sub { margin: -6px 0 0; font-size: 13px; color: #6b7280; }
+  .nl-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nl-choice label {
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+    background: #fbfaf7;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    font-weight: bold;
+    color: #374151;
+  }
+  .nl-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .nl-choice label:has(input:checked) {
+    border-color: #12356b;
+    background: #eaf0fa;
+    color: #12356b;
+  }
+  #formState input[type="text"], #formState input[type="tel"], #formState input[type="email"] {
+    font-size: 16px;
+    background: #fbfaf7;
+  }
+  #formState input:focus { outline: 2px solid #12356b; outline-offset: 1px; }
+  .nl-plate {
+    text-align: center;
+    font-size: 26px !important;
+    font-weight: bold;
+    letter-spacing: 4px;
+    border: 3px solid #12356b !important;
+    border-radius: 10px !important;
+    color: #12356b;
+    background: #fff !important;
+    padding: 16px 10px !important;
+  }
+  .nl-actions { display: grid; gap: 8px; margin-top: 4px; }
+  #formState button.nl-next, #formState button#submitButton {
+    background: #f59e0b;
+    color: #1a1204;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 12px;
+    margin-top: 0;
+  }
+  #formState button.nl-back {
+    background: transparent;
+    color: #6b7280;
+    font-weight: normal;
+    font-size: 14px;
+    padding: 8px;
+    margin-top: 0;
+  }
+  .nl-note { text-align: center; font-size: 12px; color: #6b7280; margin: 0; }
+  #formState .error-box { margin-top: 12px; }
+  #app.new-look #successState {
+    background: #fff;
+    border: 1px solid #e6e0d3;
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  #app.new-look #successState h1 { color: #12356b; }
+  #app.new-look #successState button { background: #12356b; }
 </style>
 </head>
 <body>
@@ -189,75 +306,101 @@
   </div>
 
   <div id="formState" class="hidden">
-    <h1>Descubra se está a pagar demasiado pelo seguro do seu <span class="branch-word">veículo</span></h1>
+    <div class="nl-hero">
+      <div class="nl-car nl-car-1"><svg viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 38c0-5 3-8 8-9l14-3 14-14c2-2 4-3 7-3h28c4 0 7 1 9 4l11 13 9 3c4 1 6 4 6 8v6c0 2-1 3-3 3h-6a13 13 0 0 0-26 0H46a13 13 0 0 0-26 0H9c-2 0-3-1-3-3z" fill="currentColor"/><path d="M40 27l11-11h14v11zM69 27V16h6c2 0 3 1 4 2l9 9z" fill="#fff" opacity=".55"/><circle cx="33" cy="45" r="9" fill="#12356b" stroke="#fff" stroke-width="3"/><circle cx="92" cy="45" r="9" fill="#12356b" stroke="#fff" stroke-width="3"/></svg></div>
+      <div class="nl-car nl-car-2"><svg viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 38c0-5 3-8 8-9l14-3 14-14c2-2 4-3 7-3h28c4 0 7 1 9 4l11 13 9 3c4 1 6 4 6 8v6c0 2-1 3-3 3h-6a13 13 0 0 0-26 0H46a13 13 0 0 0-26 0H9c-2 0-3-1-3-3z" fill="currentColor"/><path d="M40 27l11-11h14v11zM69 27V16h6c2 0 3 1 4 2l9 9z" fill="#fff" opacity=".55"/><circle cx="33" cy="45" r="9" fill="#12356b" stroke="#fff" stroke-width="3"/><circle cx="92" cy="45" r="9" fill="#12356b" stroke="#fff" stroke-width="3"/></svg></div>
+      <div class="nl-car nl-car-3"><svg viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 38c0-5 3-8 8-9l14-3 14-14c2-2 4-3 7-3h28c4 0 7 1 9 4l11 13 9 3c4 1 6 4 6 8v6c0 2-1 3-3 3h-6a13 13 0 0 0-26 0H46a13 13 0 0 0-26 0H9c-2 0-3-1-3-3z" fill="currentColor"/><path d="M40 27l11-11h14v11zM69 27V16h6c2 0 3 1 4 2l9 9z" fill="#fff" opacity=".55"/><circle cx="33" cy="45" r="9" fill="#12356b" stroke="#fff" stroke-width="3"/><circle cx="92" cy="45" r="9" fill="#12356b" stroke="#fff" stroke-width="3"/></svg></div>
+      <h1>Descubra se está a pagar demasiado pelo seguro do seu <span class="branch-word">carro</span></h1>
+      <div class="nl-chips">
+        <span>✔ Sem compromisso</span>
+        <span>✔ Resposta rápida</span>
+        <span>✔ Mais de 30 anos no mercado</span>
+        <span>✔ Mais de 1000 clientes</span>
+      </div>
+      <div class="nl-progress" id="nlProgress"><i class="on"></i><i></i><i></i></div>
+      <div class="nl-stepname" id="nlStepName">Passo 1 de 3 · Contacto</div>
+    </div>
 
-    <ul class="checklist">
-      <li>Sem compromisso</li>
-      <li>Resposta rápida</li>
-      <li>Mais de 30 anos no mercado</li>
-      <li>Mais de 1000 clientes com seguro automóvel</li>
-    </ul>
+    <form id="leadForm" novalidate>
+      <div class="nl-step active" data-step="1">
+        <h2 class="nl-title">Quem é o titular do seguro?</h2>
 
-    <p class="desc">
-      Os dados pedidos em baixo são fundamentais para fazermos uma simulação rigorosa.
-    </p>
+        <div class="nl-choice">
+          <label>
+            <input type="radio" name="filledBy" id="filledByClient" value="client" />
+            Os dados são meus
+          </label>
+          <label>
+            <input type="radio" name="filledBy" id="filledByOther" value="other" />
+            Estou a preencher por outra pessoa
+          </label>
+        </div>
 
-    <form id="leadForm">
-      <fieldset class="who-fieldset">
-        <legend class="who-legend">Estes dados são seus? *</legend>
-
-        <label class="who-option">
-          <input type="radio" name="filledBy" id="filledByClient" value="client" required />
-          Estes dados são meus
+        <label>
+          Nome *
+          <input type="text" id="clientName" placeholder="Nome completo" autocomplete="name" />
         </label>
 
-        <label class="who-option">
-          <input type="radio" name="filledBy" id="filledByOther" value="other" required />
-          Estou a preencher por outra pessoa
+        <label>
+          Telemóvel *
+          <input type="tel" id="clientPhone" placeholder="Ex: 912 345 678" inputmode="numeric" autocomplete="tel" />
         </label>
-      </fieldset>
 
-      <label>
-        Nome *
-        <input type="text" id="clientName" placeholder="Nome completo" required />
-      </label>
+        <label>
+          Email *
+          <input type="email" id="clientEmail" placeholder="nome@email.com" autocomplete="email" />
+        </label>
 
-      <label>
-        Telemóvel *
-        <input type="tel" id="clientPhone" placeholder="Telemóvel (ex: 912 345 678)" inputmode="numeric" required />
-      </label>
+        <div class="nl-actions">
+          <button type="button" class="nl-next">Continuar</button>
+        </div>
+      </div>
 
-      <label>
-        Email *
-        <input type="email" id="clientEmail" placeholder="Email" required />
-      </label>
+      <div class="nl-step" data-step="2">
+        <h2 class="nl-title">Agora, o seu carro</h2>
+        <p class="nl-sub">Só precisamos disto para calcular o preço certo.</p>
 
-      <label>
-        NIF *
-        <input type="text" id="clientNif" placeholder="9 dígitos" maxlength="9" inputmode="numeric" required />
-      </label>
+        <label>
+          Matrícula *
+          <input type="text" id="licensePlate" class="nl-plate" placeholder="00-AA-00" autocapitalize="characters" />
+        </label>
 
-      <label>
-        Código postal *
-        <input type="text" id="postalCode" placeholder="0000-000" inputmode="numeric" maxlength="8" required />
-      </label>
+        <label>
+          Data de início da carta de condução * <span class="field-hint">(DD-MM-AAAA)</span>
+          <input type="text" id="licenseStartDate" placeholder="Ex: 05-06-1995" inputmode="numeric" />
+        </label>
 
-      <label>
-        Data de nascimento * <span class="field-hint">(DD-MM-AAAA)</span>
-        <input type="text" id="birthDate" placeholder="Ex: 21-01-1971" inputmode="numeric" required />
-      </label>
+        <div class="nl-actions">
+          <button type="button" class="nl-next">Continuar</button>
+          <button type="button" class="nl-back">‹ Voltar</button>
+        </div>
+      </div>
 
-      <label>
-        Data de início da carta de condução * <span class="field-hint">(DD-MM-AAAA)</span>
-        <input type="text" id="licenseStartDate" placeholder="Ex: 05-06-1995" inputmode="numeric" required />
-      </label>
+      <div class="nl-step" data-step="3">
+        <h2 class="nl-title">Quase a acabar</h2>
+        <p class="nl-sub">Estes dados são fundamentais para uma simulação rigorosa.</p>
 
-      <label>
-        Matrícula do carro *
-        <input type="text" id="licensePlate" placeholder="00-AA-00" style="text-transform: uppercase;" required />
-      </label>
+        <label>
+          NIF *
+          <input type="text" id="clientNif" placeholder="9 dígitos" maxlength="9" inputmode="numeric" />
+        </label>
 
-      <button type="submit" id="submitButton">Pedir simulação</button>
+        <label>
+          Código postal *
+          <input type="text" id="postalCode" placeholder="0000-000" inputmode="numeric" maxlength="8" />
+        </label>
+
+        <label>
+          Data de nascimento * <span class="field-hint">(DD-MM-AAAA)</span>
+          <input type="text" id="birthDate" placeholder="Ex: 21-01-1971" inputmode="numeric" />
+        </label>
+
+        <div class="nl-actions">
+          <button type="submit" id="submitButton">Pedir simulação grátis</button>
+          <button type="button" class="nl-back">‹ Voltar</button>
+        </div>
+        <p class="nl-note">Os seus dados são usados apenas para esta simulação.</p>
+      </div>
     </form>
 
     <div id="errorBox" class="error-box hidden"></div>
@@ -399,6 +542,11 @@
   let currentPartner = null;
 
   function showState(state) {
+    // Novo aspeto só para o formulário de particulares (e o seu ecrã final).
+    const newLook = state === formState || (state === successState && !isStandMode);
+    document.getElementById("app").classList.toggle("new-look", newLook);
+    document.body.classList.toggle("new-look", newLook);
+
     loadingState.classList.add("hidden");
     invalidState.classList.add("hidden");
     formState.classList.add("hidden");
@@ -590,9 +738,95 @@
     return /^9[1236]\d{7}$/.test(digits) ? digits : "";
   }
 
+  // ---- passos do formulário de particulares ----
+  const STEP_NAMES = ["Contacto", "Viatura", "Dados pessoais"];
+  let currentStep = 1;
+
+  function showFormError(message, focusId) {
+    errorBox.textContent = message;
+    errorBox.classList.remove("hidden");
+    if (focusId) {
+      const el = document.getElementById(focusId);
+      if (el) el.focus();
+    }
+  }
+
+  function goToStep(step) {
+    currentStep = step;
+    errorBox.classList.add("hidden");
+
+    document.querySelectorAll("#leadForm .nl-step").forEach(function (el) {
+      el.classList.toggle("active", Number(el.dataset.step) === step);
+    });
+
+    document.querySelectorAll("#nlProgress i").forEach(function (bar, index) {
+      bar.classList.toggle("on", index < step);
+    });
+
+    document.getElementById("nlStepName").textContent = "Passo " + step + " de 3 · " + STEP_NAMES[step - 1];
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Devolve true se o passo está bem preenchido (senão mostra o erro).
+  function validateStep(step) {
+    if (step === 1) {
+      if (!document.querySelector('input[name="filledBy"]:checked')) {
+        showFormError("Indique se os dados são seus ou se está a preencher por outra pessoa.");
+        return false;
+      }
+      if (!document.getElementById("clientName").value.trim()) {
+        showFormError("Indique o nome.", "clientName");
+        return false;
+      }
+      if (!normalizePtMobile(document.getElementById("clientPhone").value.trim())) {
+        showFormError("Telemóvel inválido. Indique um número com 9 dígitos, a começar por 91, 92, 93 ou 96.", "clientPhone");
+        return false;
+      }
+      const email = document.getElementById("clientEmail").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormError("Indique um email válido.", "clientEmail");
+        return false;
+      }
+    }
+
+    if (step === 2) {
+      if (!/^[A-Z0-9]{2}-[A-Z0-9]{2}-[A-Z0-9]{2}$/.test(document.getElementById("licensePlate").value.trim().toUpperCase())) {
+        showFormError("A matrícula deve estar no formato 00-AA-00.", "licensePlate");
+        return false;
+      }
+      if (!parseDateFlexible(document.getElementById("licenseStartDate").value)) {
+        showFormError("A data de início da carta tem de estar no formato DD-MM-AAAA (ex: 05-06-1995).", "licenseStartDate");
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  document.querySelectorAll("#leadForm .nl-next").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (validateStep(currentStep)) goToStep(currentStep + 1);
+    });
+  });
+
+  document.querySelectorAll("#leadForm .nl-back").forEach(function (button) {
+    button.addEventListener("click", function () {
+      goToStep(Math.max(1, currentStep - 1));
+    });
+  });
+
   leadForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     errorBox.classList.add("hidden");
+
+    // Enter nos passos 1 e 2 avança em vez de enviar.
+    if (currentStep < 3) {
+      if (validateStep(currentStep)) goToStep(currentStep + 1);
+      return;
+    }
+
+    if (!validateStep(1)) { goToStep(1); validateStep(1); return; }
+    if (!validateStep(2)) { goToStep(2); validateStep(2); return; }
 
     const filledByChecked = document.querySelector('input[name="filledBy"]:checked');
     const clientName = document.getElementById("clientName").value.trim();
@@ -620,14 +854,14 @@
 
     if (!normalizedPhone) {
       errorBox.textContent =
-        "Telemóvel inválido. Indica um número com 9 dígitos, a começar por 91, 92, 93 ou 96.";
+        "Telemóvel inválido. Indique um número com 9 dígitos, a começar por 91, 92, 93 ou 96.";
       errorBox.classList.remove("hidden");
       document.getElementById("clientPhone").focus();
       return;
     }
 
     if (!clientNif || !postalCode || !birthDateText || !licenseStartDateText || !licensePlate) {
-      errorBox.textContent = "Preenche todos os dados necessários para a simulação (NIF, código postal, data de nascimento, início da carta e matrícula).";
+      errorBox.textContent = "Preencha todos os dados necessários para a simulação (NIF, código postal, data de nascimento, início da carta e matrícula).";
       errorBox.classList.remove("hidden");
       return;
     }
@@ -705,7 +939,7 @@
 
     if (error) {
       submitButton.disabled = false;
-      submitButton.textContent = "Pedir simulação";
+      submitButton.textContent = "Pedir simulação grátis";
       errorBox.textContent = error.message;
       errorBox.classList.remove("hidden");
       return;
@@ -721,7 +955,12 @@
     );
 
     submitButton.disabled = false;
-    submitButton.textContent = "Pedir simulação";
+    submitButton.textContent = "Pedir simulação grátis";
+
+    document.querySelector("#successState h1").textContent = "✅ Pedido enviado";
+    document.querySelector("#successState p.desc").textContent =
+      "Obrigado! Recebemos os seus dados e entraremos em contacto brevemente com a sua simulação.";
+    sendAnotherButton.textContent = "Enviar outro pedido";
 
     showState(successState);
   });
@@ -866,6 +1105,7 @@
     }
 
     leadForm.reset();
+    goToStep(1);
     showState(formState);
   });
 
