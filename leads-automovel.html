@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pedido de Simulação — Seguro Automóvel</title>
+<meta name="theme-color" content="#12356b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="SCV" />
+<link rel="apple-touch-icon" id="appleIcon" href="" />
+<link rel="icon" id="favIcon" href="data:," />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
   * { box-sizing: border-box; }
@@ -79,6 +85,28 @@
     width: 100%;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
+  }
+  .a2hs-box {
+    position: relative;
+    background: #fff7e6;
+    border: 1px solid #f5c26b;
+    border-radius: 12px;
+    padding: 12px 34px 12px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #5b3b00;
+  }
+  .a2hs-box b { color: #3d2800; }
+  .a2hs-box button.a2hs-x {
+    position: absolute; top: 4px; right: 6px;
+    width: 28px; height: 28px; padding: 0;
+    background: transparent; color: #8a6a2b;
+    font-size: 20px; line-height: 1; border-radius: 6px;
+  }
+  .a2hs-box button.a2hs-go {
+    margin-top: 8px; width: auto; padding: 9px 14px; font-size: 14px;
+    background: #f97316; color: #fff; border-radius: 8px;
   }
   .field-hint {
     font-weight: normal;
@@ -410,6 +438,12 @@
     <h1>Enviar cliente para simulação de seguro automóvel</h1>
     <span class="stand-tag" id="standTag">Stand</span>
 
+    <div id="a2hsBox" class="a2hs-box hidden">
+      <button type="button" class="a2hs-x" id="a2hsClose" aria-label="Fechar">×</button>
+      <div id="a2hsText"></div>
+      <button type="button" class="a2hs-go hidden" id="a2hsGo">📲 Guardar no ecrã</button>
+    </div>
+
     <form id="standForm">
       <label>
         Nome do cliente *
@@ -693,6 +727,7 @@
 
       document.getElementById("standTag").textContent = "🏪 Stand: " + (data.name || "");
       showState(standState);
+      setupHomeScreen();
       return;
     }
 
@@ -1110,8 +1145,90 @@
     showState(formState);
   });
 
+  // ---- guardar o formulário no ecrã do telemóvel (só no modo stand) ----
+  function setupHomeScreen() {
+    try {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/.test(ua);
+      const isAndroid = /Android/.test(ua);
+      if (!isIOS && !isAndroid) return;
+      if (navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) return;
+
+      // ícone "SCV" desenhado na hora
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = 192;
+      const cx = cv.getContext("2d");
+      cx.fillStyle = "#12356b";
+      cx.fillRect(0, 0, 192, 192);
+      cx.fillStyle = "#ffffff";
+      cx.font = "bold 76px Arial, sans-serif";
+      cx.textAlign = "center";
+      cx.textBaseline = "middle";
+      cx.fillText("SCV", 96, 84);
+      cx.fillStyle = "#f97316";
+      cx.fillRect(40, 130, 112, 10);
+      const icon = cv.toDataURL("image/png");
+      document.getElementById("appleIcon").href = icon;
+      document.getElementById("favIcon").href = icon;
+      document.title = "SCV";
+
+      const manifest = {
+        name: "SCV",
+        short_name: "SCV",
+        start_url: location.href,
+        display: "standalone",
+        background_color: "#12356b",
+        theme_color: "#12356b",
+        icons: [{ src: icon, sizes: "192x192", type: "image/png", purpose: "any" }],
+      };
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      document.head.appendChild(link);
+
+      try { if (localStorage.getItem("a2hsClosed") === "1") return; } catch (e) {}
+
+      const box = document.getElementById("a2hsBox");
+      const text = document.getElementById("a2hsText");
+      const goBtn = document.getElementById("a2hsGo");
+      const inApp = /WhatsApp|FBAN|FBAV|Instagram|; wv\)/.test(ua) || (isIOS && !/Safari\//.test(ua));
+      let deferred = null;
+
+      function show(html) { text.innerHTML = html; box.classList.remove("hidden"); }
+
+      if (inApp) {
+        show("📌 <b>Quer ter este formulário sempre à mão?</b><br>Toque nos <b>⋯</b> (ou no ícone da bússola) e escolha <b>" +
+          (isIOS ? "Abrir no Safari" : "Abrir no Chrome") + "</b>. Aí vai poder guardá-lo no ecrã.");
+      } else if (isIOS) {
+        show("📌 <b>Guarde este formulário no telemóvel:</b><br>toque em <b>Partilhar</b> (quadrado com seta ⬆) e depois em <b>Adicionar ao ecrã principal</b>.");
+      } else {
+        show("📌 <b>Guarde este formulário no telemóvel:</b><br>toque nos <b>⋮</b> do browser e escolha <b>Adicionar ao ecrã inicial</b>.");
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferred = e;
+          show("📌 <b>Quer ter este formulário sempre à mão?</b> Guarde-o no ecrã do telemóvel com um toque.");
+          goBtn.classList.remove("hidden");
+        });
+      }
+
+      goBtn.addEventListener("click", async function () {
+        if (!deferred) return;
+        deferred.prompt();
+        try { await deferred.userChoice; } catch (e) {}
+        deferred = null;
+        box.classList.add("hidden");
+      });
+      document.getElementById("a2hsClose").addEventListener("click", function () {
+        box.classList.add("hidden");
+        try { localStorage.setItem("a2hsClosed", "1"); } catch (e) {}
+      });
+    } catch (e) {}
+  }
+
   loadPartner();
 </script>
 
 </body>
 </html>
+
+   
