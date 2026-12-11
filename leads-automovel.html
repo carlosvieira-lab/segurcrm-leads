@@ -330,7 +330,7 @@
 
   <div id="invalidState" class="hidden">
     <h1>Link inválido</h1>
-    <p class="desc">Não foi possível encontrar este link. Confirma o link com quem to enviou.</p>
+    <p class="desc">Não foi possível encontrar este link. Confirme o link com quem lho enviou.</p>
   </div>
 
   <div id="formState" class="hidden">
@@ -510,7 +510,7 @@
   <div id="successState" class="hidden">
     <h1>✅ Pedido enviado</h1>
     <p class="desc">
-      Obrigado! Os teus dados foram enviados e entraremos em contacto brevemente com a tua simulação.
+      Obrigado! Os seus dados foram enviados e entraremos em contacto brevemente com a sua simulação.
     </p>
     <button type="button" id="sendAnotherButton">Enviar outro pedido</button>
   </div>
@@ -875,7 +875,7 @@
     const licensePlate = document.getElementById("licensePlate").value.trim().toUpperCase();
 
     if (!filledByChecked) {
-      errorBox.textContent = "Indica se estes dados são teus ou se estás a preencher por outra pessoa.";
+      errorBox.textContent = "Indique se estes dados são seus ou se está a preencher por outra pessoa.";
       errorBox.classList.remove("hidden");
       return;
     }
@@ -1054,13 +1054,13 @@
     const birthText = document.getElementById("sBirth").value.trim();
     const licenseText = document.getElementById("sLicense").value.trim();
 
-    if (!name) return showStandError("Indica o nome do cliente.", "sName");
+    if (!name) return showStandError("Indique o nome do cliente.", "sName");
 
     const phone = normalizePtMobile(phoneText);
 
     if (!phone) {
       return showStandError(
-        "Telemóvel inválido. Indica um número com 9 dígitos, a começar por 91, 92, 93 ou 96.",
+        "Telemóvel inválido. Indique um número com 9 dígitos, a começar por 91, 92, 93 ou 96.",
         "sPhone"
       );
     }
@@ -1127,7 +1127,7 @@
 
     document.querySelector("#successState h1").textContent = "✅ Cliente enviado!";
     document.querySelector("#successState p.desc").textContent =
-      "Obrigado! Vou entrar em contacto com o cliente ainda hoje.";
+      "Obrigado! O cliente será contactado ainda hoje.";
     sendAnotherButton.textContent = "Enviar outro cliente";
 
     showState(successState);
